@@ -19,11 +19,11 @@ jobs:
           java-version: '17'
       - uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.41.5'
+          flutter-version: '3.44.0'
           channel: stable
       - run: |
           flutter config --jdk-dir "$JAVA_HOME"
-          flutter pub get --enforce-lockfile
+          flutter pub get
       - name: Skip Google Services processing only for debug without JSON
         run: |
           if ! find android/app -name google-services.json | grep -q .; then
